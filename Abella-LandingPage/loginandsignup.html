@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <header>
+        <link rel="stylesheet" href="account.css">
+    </header>
+    <body>
+        <div class="block1">
+            <h2>CREATE AN<br>ACCOUNT</h2>
+                <form>
+                    
+                    <div id="login-section" style="display: none;">
+                        <div class="email input-group-full">
+                            <label>Email</label>
+                            <input type="email">
+                        </div>
+
+                        <div class="password input-group-full">
+                            <label>Password</label>
+                            <input type="password">
+                        </div>
+
+                        <div class="button">
+                            <div>
+                                <button type="submit">LOGIN</button>
+                                <span>Don't have an account? <a href="#" id="switchToSignup">Create One</a></span>   
+                            </div>
+                        </div>
+                    </div>
+                        <div id="signup-section">
+                                <div class="name">
+                                    <div class="input-group">
+                                        <label>First Name</label>
+                                        <input type="text">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Last Name</label>
+                                        <input type="text">    
+                                    </div>
+                                </div>
+
+                                <div class="email input-group-full">
+                                    <label>Email</label>
+                                    <input type="email">
+                                </div>
+
+                                <div class="password">
+                                    <div class="input-group">
+                                        <label>Password</label>
+                                        <input type="password">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Confirm Password</label>
+                                        <input type="password">
+                                    </div>
+                                </div>
+
+                                <div class="button">
+                                    <div>
+                                        <button type="submit">CREATE ACCOUNT</button>
+                                        <span>Already Have an Account? <a href="#" id="switchToLogin">Sign In</a></span>   
+                                    </div>
+                                </div>
+                            </div>
+                </form>
+
+        </div>
+        <div class="block2">
+            <nav>
+                <div class="logo">
+                    <img src="logo.png">
+                    <h4>Abella<br>Polytechnic<br>Institute</h4>
+                </div>
+                <div class="colored">
+                    <span>Go back to home? <a href="index.html">Home</a></span>
+                </div>
+            </nav>
+            <div class="block2-main">
+                <h1>MAKE IT<br>HAPPEN</h1>
+            </div>
+        </div>
+        <script>
+            const signupSection = document.getElementById('signup-section');
+            const loginSection = document.getElementById('login-section');
+
+            document.getElementById('switchToLogin').addEventListener('click', function () {
+                signupSection.style.display = "none";
+                loginSection.style.display = "block";
+            });
+
+            document.getElementById('switchToSignup').addEventListener('click', function () {
+                loginSection.style.display = "none";
+                signupSection.style.display = "block";
+            });
+        </script>
+
+    </body>
+</html>

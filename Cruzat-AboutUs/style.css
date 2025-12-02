@@ -1,0 +1,346 @@
+/* RESET DEFAULT MARGINS AND PADDING */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background-color: rgb(153, 20, 20);
+    height: 100vh;
+}
+
+/* ========================
+   HEADER
+======================== */
+
+.ye{
+  color: white;
+  margin-bottom: 40px;
+  text-align: center;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body{
+  background-color: maroon ;
+}
+
+/* --- Header Layout --- */
+.m-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.m-header{
+  position: relative;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  margin: 1% 7%;
+  font-family: "Poppins", sans-serif;
+}
+
+/* --- School Name --- */
+.school-name h6 {
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: 7px;
+  padding-bottom: 5px;
+  position: relative;
+  display: inline-block;
+  color: white;
+}
+
+/* --- Navigation Links --- */
+.m-ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.m-ul li {
+  list-style: none;
+}
+
+.m-ul li a {
+  position: relative;
+  color: white;
+  font-size: 0.8vw;
+  font-weight: 500;
+  display: flex;
+  transition: 0.3s ease;
+  text-decoration: none;
+}
+
+/* --- Line a --- */
+
+.m-ul li{
+  position: relative;
+  width: 10vw;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+}
+
+.m-ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;             /* Thickness of the vertical line */
+  height: 20px;           /* Height of the line */
+  background: white;      /* Line color */
+  opacity: 0.4;           /* Optional for softer look */
+}
+
+/* Remove the line for the FIRST li (ABOUT US) */
+.m-ul li:last-child::after {
+  content: "";
+  position: absolute;
+  right: 0;   /* FIXED — must be right, not left */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 20px;
+  background: white;
+  opacity: 0.4;
+}
+
+/* --- Button Pill --- */
+
+.pill-divider{
+  width:1px;
+  height: 20px;
+  background: rgb(59, 59, 59);
+  flex-shrink: 0;
+}
+
+.pill-right {
+  width:25px;
+  height:25px;
+}
+.pill-right:hover { cursor: pointer;}
+.pill-right:active { transform: translateY(1px); }
+
+.pill-left{
+  font-size: 0.9vw;
+  font-weight: bolder;
+  color: rgb(189, 7, 7);
+}
+.pill-left:hover { cursor: pointer;}
+.pill-left:active { transform: translateY(1px); }
+
+.action-pill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(255, 255, 255); 
+  min-width: 11vw;
+  min-height: 1vh;
+  align-items: center;
+}
+
+/* --- Logo --- */
+
+.m-logo{
+  margin-right: auto;
+  position: relative;
+}
+
+.m-logo a img{
+  height: 9vh;
+}
+
+/* --- Active Link (Mission & Vision) --- */
+.m-ul li a.nav-mi-vi {
+  font-weight: 700;
+  position: relative;
+}
+
+/* --- Hover Effect --- */
+
+
+.m-ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: 0.25s ease-in-out;
+}
+
+.m-ul li a:hover::after {
+  width: 100%;
+}
+
+.icon{
+  color: black;
+}
+
+/* ========================
+   ABOUT THE FOUNDER AND SCHOOL
+======================== */
+.about_content {
+    width: 100%;
+    min-height: 75vh; 
+    background-color: white;
+    display: flex;
+    justify-content: flex-start; /* horizontal alignment */
+    align-items: center; /* vertical center */
+    padding: 50px 10%; 
+    gap: 50px; /* spacing between left and right content */
+    flex-wrap: wrap;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Left side: founder */
+.about_left {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column; /* stack image and credentials */
+    align-items: flex-start;
+    gap: 10px;
+    margin-left: -30px; /* shift the whole left side more to the left */
+
+    /* CORRECTION: remove background, padding, shadow */
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Founder image */
+.founder-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* Founder name and credentials */
+.founder-credentials {
+    line-height: 1.4;
+}
+
+.founder-credentials .name {
+    font-weight: 700;
+    display: block;
+    white-space: nowrap;
+    font-size: 1rem;
+}
+
+.founder-credentials .credential {
+    font-style: italic;
+    display: block;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+/* Right side: paragraphs */
+.about_right {
+    flex: 2;
+    line-height: 1.9;
+    min-width: 300px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #333;
+    text-align: justify;
+    padding-top: 20px; /* first line 20px from top */
+    margin-left: 120px; /* shift paragraphs to the right of left side */
+
+    /* keep background styling for paragraphs */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.about_right p {
+    margin-bottom: 20px;
+}
+
+/* ========================
+   PROGRAMS SECTION
+======================== */
+.programs-section {
+  box-sizing: border-box;
+    width: 100%;
+    background-image: url('../images/programs-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 10%;
+    background-color: white;
+}
+
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 900px;
+
+    /* center the grid */
+    margin: 0 auto;
+}
+
+/* Card container */
+.program-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover animation restored */
+.program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.22);
+}
+
+/* Image on left */
+.card-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+
+    /* prevents image from shrinking on small cards */
+    flex-shrink: 0;
+}
+
+/* Text on right */
+.card-text h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.card-text p {
+    margin-top: 5px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    max-width: 260px;
+}
+
+/* Responsive: stack cards */
+@media (max-width: 700px) {
+    .programs-grid {
+        grid-template-columns: 1fr;
+        margin-left: 0;
+    }
+}

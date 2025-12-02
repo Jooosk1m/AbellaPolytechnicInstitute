@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mission & Vision - Abella Polytechnic Institute</title>
+              <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <link rel="stylesheet" href="../onopenanimation.css">
+        <style>
+            /* Global Styles */
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            * {
+                transition: color 0.3s ease, background-color 0.3s ease;
+            }
+
+            /* Override body background for mission page */
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background-image:
+                    linear-gradient(
+                        135deg,
+                        rgba(0, 0, 0, 0.7) 0%,
+                        rgba(0, 50, 100, 0.4) 30%,
+                        rgba(100, 0, 0, 0.3) 70%,
+                        rgba(0, 0, 0, 0.6) 100%
+                    ),
+                    url("analog-landscape-city-with-buildings.jpg");
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                background-repeat: no-repeat;
+                position: relative;
+                overflow-x: hidden;
+            }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: 
+                    radial-gradient(circle at 20% 80%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.1) 0%, transparent 50%);
+                pointer-events: none;
+                z-index: -1;
+            }
+
+            /* Mission & Vision specific styles */
+            .mission-content {
+                width: 100%;
+                padding: 40px 0 80px 0;
+                color: white;
+            }
+
+            /* Fade-in animation for scroll */
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .fade-in {
+                animation: fadeInUp 0.8s ease-out forwards;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 5%;
+            }
+
+            .mission-hero {
+                text-align: center;
+                margin-bottom: 120px;
+                padding: 100px 0;
+                position: relative;
+                animation: fadeInUp 1s ease-out;
+            }
+
+            .mission-hero::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(circle, rgba(0, 102, 204, 0.15) 0%, transparent 70%);
+                border-radius: 50%;
+                animation: pulse 4s ease-in-out infinite;
+                z-index: -1;
+            }
+
+            @keyframes pulse {
+                0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+                50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+            }
+
+            .mission-hero h1 {
+                font-size: 84px;
+                font-weight: 800;
+                margin-bottom: 30px;
+                letter-spacing: 4px;
+                text-shadow: 
+                    3px 3px 6px rgba(0, 0, 0, 0.7),
+                    0 0 20px rgba(255, 255, 255, 0.2);
+                color: white;
+                -webkit-text-stroke: 2px rgba(255, 255, 255, 0.8);
+                animation: titleGlow 3s ease-in-out infinite alternate;
+                position: relative;
+            }
+
+            @keyframes titleGlow {
+                from { 
+                    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.1);
+                    transform: scale(1);
+                }
+                to { 
+                    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 255, 255, 0.3);
+                    transform: scale(1.02);
+                }
+            }
+
+            .mission-hero p {
+                font-size: 20px;
+                opacity: 0.9;
+                letter-spacing: 1.5px;
+                max-width: 600px;
+                margin: 0 auto;
+                line-height: 1.6;
+                color: white;
+                text-shadow: 
+                    2px 2px 4px rgba(0, 0, 0, 0.8),
+                    0 0 10px rgba(255, 255, 255, 0.3);
+                -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+            }
+
+            .content-section {
+                margin-bottom: 80px;
+            }
+
+            .vision-mission-container {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 40px;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            .vision-mission-box {
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(25px) saturate(180%);
+                border: 2px solid rgba(255, 255, 255, 0.2);
+                border-left: 8px solid #0066cc;
+                padding: 50px;
+                border-radius: 25px;
+                box-shadow: 
+                    0 15px 50px rgba(0, 0, 0, 0.4),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                    0 0 0 1px rgba(255, 255, 255, 0.05);
+                transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+                position: relative;
+                overflow: hidden;
+                transform-style: preserve-3d;
+                cursor: pointer;
+            }
+
+            .vision-mission-box::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: linear-gradient(
+                    45deg,
+                    rgba(0, 102, 204, 0.3),
+                    rgba(255, 0, 0, 0.3),
+                    rgba(0, 102, 204, 0.3)
+                );
+                border-radius: 25px;
+                opacity: 0;
+                transition: opacity 0.6s ease;
+                z-index: -1;
+                animation: borderGlow 4s ease-in-out infinite;
+            }
+
+            @keyframes borderGlow {
+                0%, 100% { opacity: 0; }
+                50% { opacity: 1; }
+            }
+
+            .vision-mission-box:hover::before {
+                opacity: 1;
+            }
+
+            .vision-mission-box:hover {
+                transform: translateY(-15px) rotateX(2deg) scale(1.02);
+                background: rgba(255, 255, 255, 0.15);
+                border-left-color: #ff0000;
+                box-shadow: 
+                    0 25px 70px rgba(0, 0, 0, 0.5),
+                    0 0 60px rgba(0, 102, 204, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+
+            .vision-mission-box:focus {
+                outline: 3px solid rgba(0, 102, 204, 0.5);
+                outline-offset: 3px;
+            }
+
+            .vision-mission-box h2 {
+                font-size: 36px;
+                margin-bottom: 25px;
+                color: #0066cc;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+                transition: color 0.3s ease;
+            }
+
+            .vision-mission-box:hover h2 {
+                color: #ff0000;
+            }
+
+            .vision-mission-box p {
+                font-size: 18px;
+                line-height: 1.8;
+                color: rgba(255, 255, 255, 0.95);
+                text-align: justify;
+            }
+
+            .objectives-section {
+                margin-top: 100px;
+                padding: 60px 0;
+            }
+
+            .objectives-section h2 {
+                font-size: 56px;
+                text-align: center;
+                margin-bottom: 70px;
+                color: #0066cc;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 4px;
+                text-shadow: 
+                    3px 3px 6px rgba(0, 0, 0, 0.8),
+                    0 0 40px rgba(0, 102, 204, 0.5),
+                    1px 1px 2px rgba(255, 255, 255, 0.3);
+                -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
+                transition: all 0.4s ease;
+                cursor: pointer;
+                position: relative;
+                display: inline-block;
+                width: 100%;
+            }
+
+            .why-choose-section h2 {
+                font-size: 56px;
+                text-align: center;
+                margin-bottom: 70px;
+                color: #0066cc;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 4px;
+                text-shadow: 
+                    3px 3px 6px rgba(0, 0, 0, 0.8),
+                    0 0 40px rgba(0, 102, 204, 0.5),
+                    1px 1px 2px rgba(255, 255, 255, 0.3);
+                -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
+                transition: all 0.4s ease;
+                cursor: pointer;
+                position: relative;
+                display: inline-block;
+                width: 100%;
+            }
+
+            .objectives-section h2::after {
+                content: '';
+                position: absolute;
+                bottom: -15px;
+                left: 50%;
+                transform: translateX(-50%) scaleX(0);
+                width: 150px;
+                height: 4px;
+                background: linear-gradient(90deg, #0066cc 0%, #ff0000 100%);
+                border-radius: 2px;
+                transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 2px 10px rgba(0, 102, 204, 0.5);
+            }
+
+            .objectives-section h2:hover {
+                color: #ff0000;
+                text-shadow: 
+                    3px 3px 6px rgba(0, 0, 0, 0.6),
+                    0 0 40px rgba(255, 0, 0, 0.5);
+                transform: translateY(-5px);
+            }
+
+            .objectives-section h2:hover::after {
+                transform: translateX(-50%) scaleX(1);
+            }
+
+            .objectives-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 35px;
+                margin-bottom: 60px;
+                max-width: 1100px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .objective-card {
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(25px) saturate(180%);
+                padding: 45px;
+                border-radius: 25px;
+                border: 2px solid rgba(255, 255, 255, 0.15);
+                box-shadow: 
+                    0 15px 50px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                    0 0 0 1px rgba(0, 102, 204, 0.1);
+                transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+                transform-style: preserve-3d;
+                cursor: pointer;
+            }
+
+            .objective-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    90deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.15) 50%,
+                    transparent 100%
+                );
+                transition: left 0.8s ease;
+            }
+
+            .objective-card:hover::before {
+                left: 100%;
+            }
+
+            .objective-card:hover {
+                transform: translateY(-20px) rotateX(5deg) scale(1.05);
+                background: rgba(255, 255, 255, 0.15);
+                border-color: rgba(0, 102, 204, 0.6);
+                box-shadow: 
+                    0 30px 80px rgba(0, 0, 0, 0.4),
+                    0 0 60px rgba(0, 102, 204, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+
+            .objective-card:focus {
+                outline: 3px solid rgba(0, 102, 204, 0.5);
+                outline-offset: 3px;
+            }
+
+            .objective-card:active {
+                transform: translateY(-15px) scale(1.02);
+            }
+
+            .objective-card h3 {
+                font-size: 26px;
+                margin-bottom: 20px;
+                color: #0066cc;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                position: relative;
+                z-index: 1;
+                transition: color 0.3s ease;
+            }
+
+            .objective-card:hover h3 {
+                color: #ff0000;
+            }
+
+            .objective-card p {
+                font-size: 16px;
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.9);
+                position: relative;
+                z-index: 1;
+            }
+
+            .why-choose-section {
+                margin-top: 100px;
+                padding: 60px 0;
+            }
+
+            /* Header Logo Styles */
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+            *{
+                padding: 0;
+                margin: 0;
+                font-family: "Poppins", sans-serif;
+            }
+
+            /* --- Header Layout --- */
+            .m-nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            }
+            .m-header{
+                position: relative;
+                height: 100px;
+                display: flex;
+                align-items: center;
+                margin: 1% 7%;
+                font-family: "Poppins", sans-serif;
+            }
+
+            /* --- School Name --- */
+            .school-name h6 {
+            font-size: 1rem;
+            font-weight: normal;
+            letter-spacing: 7px;
+            padding-bottom: 5px;
+            position: relative;
+            display: inline-block;
+            color: white;
+            }
+
+            /* --- Navigation Links --- */
+            .m-ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            }
+
+            .m-ul li {
+            list-style: none;
+            }
+
+            .m-ul li a {
+            position: relative;
+            color: white;
+            font-size: 0.8vw;
+            font-weight: 500;
+            display: flex;
+            transition: 0.3s ease;
+            text-decoration: none;
+            }
+
+            /* --- Line a --- */
+
+            .m-ul li{
+            position: relative;
+            width: 10vw;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+            }
+
+            .m-ul li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2px;             /* Thickness of the vertical line */
+            height: 20px;           /* Height of the line */
+            background: white;      /* Line color */
+            opacity: 0.4;           /* Optional for softer look */
+            }
+
+            /* Remove the line for the FIRST li (ABOUT US) */
+            .m-ul li:last-child::after {
+            content: "";
+            position: absolute;
+            right: 0;   /* FIXED — must be right, not left */
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2px;
+            height: 20px;
+            background: white;
+            opacity: 0.4;
+            }
+
+            /* --- Button Pill --- */
+
+            .pill-divider{
+            width:1px;
+            height: 20px;
+            background: rgb(59, 59, 59);
+            flex-shrink: 0;
+            }
+
+            .pill-right {
+            width:25px;
+            height:25px;
+            }
+            .pill-right:hover { cursor: pointer;}
+            .pill-right:active { transform: translateY(1px); }
+
+            .pill-left{
+            font-size: 0.9vw;
+            font-weight: bolder;
+            color: rgb(189, 7, 7);
+            }
+            .pill-left:hover { cursor: pointer;}
+            .pill-left:active { transform: translateY(1px); }
+
+            .action-pill{
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgb(255, 255, 255); 
+            min-width: 11vw;
+            min-height: 1vh;
+            align-items: center;
+            }
+
+            /* --- Logo --- */
+
+            .m-logo{
+            margin-right: auto;
+            position: relative;
+            }
+
+            .m-logo a img{
+            height: 9vh;
+            }
+
+            /* --- Active Link (Mission & Vision) --- */
+            .m-ul li a.nav-mi-vi {
+            font-weight: 700;
+            position: relative;
+            }
+
+            /* --- Hover Effect --- */
+
+
+            .m-ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0%;
+            height: 2px;
+            background: currentColor;
+            transition: 0.25s ease-in-out;
+            }
+
+            .m-ul li a:hover::after {
+            width: 100%;
+            }
+
+            .icon{
+            color: black;
+            }
+
+            .why-choose-section h2 {
+                font-size: 52px;
+                text-align: center;
+                margin-bottom: 60px;
+                color: #0066cc;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 3px;
+                text-shadow: 
+                    3px 3px 6px rgba(0, 0, 0, 0.6),
+                    0 0 30px rgba(0, 102, 204, 0.3);
+                -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.7);
+                transition: color 0.3s ease;
+                cursor: pointer;
+            }
+
+            .why-choose-section h2:hover {
+                color: #ff0000;
+            }
+
+            .features-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 35px;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            .feature-card {
+                background: rgba(255, 255, 255, 0.12);
+                backdrop-filter: blur(15px);
+                padding: 45px;
+                border-radius: 15px;
+                border-left: 6px solid #0066cc;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                transition: all 0.4s ease;
+                position: relative;
+            }
+
+            .feature-card::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                border-radius: 15px;
+                background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(255, 0, 0, 0.1));
+                opacity: 0;
+                transition: opacity 0.4s ease;
+                z-index: -1;
+            }
+
+            .feature-card:hover::after {
+                opacity: 1;
+            }
+
+            .feature-card:hover {
+                transform: translateY(-8px);
+                background: rgba(255, 255, 255, 0.18);
+                border-left-color: #ff0000;
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            }
+
+            .feature-card h3 {
+                font-size: 26px;
+                margin-bottom: 20px;
+                color: #0066cc;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                transition: color 0.3s ease;
+            }
+
+            .feature-card:hover h3 {
+                color: #ff0000;
+            }
+
+            .feature-card p {
+                font-size: 16px;
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.9);
+                text-align: justify;
+            }
+
+            @media (max-width: 1024px) {
+                .objectives-grid,
+                .features-grid {
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                    gap: 30px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .mission-hero h1 {
+                    font-size: 48px;
+                    letter-spacing: 2px;
+                }
+
+                .mission-hero p {
+                    font-size: 16px;
+                    padding: 0 20px;
+                }
+
+                .objectives-section h2,
+                .why-choose-section h2 {
+                    font-size: 36px;
+                    letter-spacing: 2px;
+                }
+
+                .vision-mission-box h2 {
+                    font-size: 28px;
+                }
+
+                .vision-mission-box,
+                .objective-card,
+                .feature-card {
+                    padding: 30px;
+                }
+
+                .objectives-grid,
+                .features-grid {
+                    grid-template-columns: 1fr;
+                    gap: 25px;
+                }
+
+                .container {
+                    padding: 0 3%;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .mission-hero h1 {
+                    font-size: 36px;
+                }
+
+                .objectives-section h2,
+                .why-choose-section h2 {
+                    font-size: 28px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .logo-left,
+                .logo-right {
+                    height: 60px;
+                }
+
+                .header-logos {
+                    padding: 0 2%;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .logo-left,
+                .logo-right {
+                    height: 45px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+      <header class="m-header">
+            <div class="m-logo">
+                <a href="../Abella-LandingPage/index.html"><img src="logo.png"></a>
+            </div>
+            <nav class="m-nav">
+                <div class="school-name">
+                    <h6>ABELLA POLYTECHNIC INSTITUTE</h6>
+                </div>
+                <ul class="m-ul">
+                    <li><a href="../Cruzat-AboutUs/about-us.html" >ABOUT US</a></li>
+                    <li><a href="../Laborte-courses/courses.html" >COURSE</a></li>
+                    <li><a href="../kael-mission&vision/mission.html" class="nav-mi-vi">MISSION & VISION</a></li>
+                    <li><a href="../Gocotano-blog/blog.html">BLOG</a></li>
+                    <li><a href="../Bico-ContactUs/Contact_Us.html">CONTACT US</a></li>
+                </ul>
+            </nav>
+            <div class="action-pill">
+                <div class="pill-left enroll-button"">
+                    <span>ENROLL NOW!</span>
+                </div>
+                <div class="pill-divider" aria-hidden="true"></div>
+                <div class="pill-right" id="account">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 21a8 8 0 10-16 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+        <main class="mission-content">
+            <div class="container">
+                <div class="mission-hero">
+                    <h1>MISSION & VISION</h1>
+                    <p>Guiding principles that shape our educational approach and community</p>
+                </div>
+
+                <div class="content-section">
+                    <div class="vision-mission-container">
+                        <div class="vision-mission-box">
+                            <h2>Our Vision</h2>
+                            <p>
+                                The school aims to build and sustain a comprehensive academic institute which values service through high quality education in information and communications technology.
+                            </p>
+                        </div>
+
+                        <div class="vision-mission-box">
+                            <h2>Our Mission</h2>
+                            <p>
+                                To open the minds of students to specialized knowledge by imparting quality education in Information Technology; to provide state-of-the-art technology and infrastructure to our students; and to enable them to build rewarding careers in IT.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="objectives-section">
+                    <h2>Our Objectives</h2>
+                    <div class="objectives-grid">
+                        <div class="objective-card">
+                            <h3>Professional Education</h3>
+                            <p>
+                                Provide professional education in computer science and applications to prepare students for the evolving IT landscape.
+                            </p>
+                        </div>
+                        <div class="objective-card">
+                            <h3>Skill Development</h3>
+                            <p>
+                                Develop technical, professional and communication skills that are essential for success in the IT industry.
+                            </p>
+                        </div>
+                        <div class="objective-card">
+                            <h3>Technological Awareness</h3>
+                            <p>
+                                Heighten technological awareness and keep students updated with the latest trends and innovations.
+                            </p>
+                        </div>
+                        <div class="objective-card">
+                            <h3>IT Specialists Training</h3>
+                            <p>
+                                Train IT specialists for innovative use of IT, fostering creativity and problem-solving abilities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="why-choose-section">
+                    <h2>Why Choose Us</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h3>Quality Education</h3>
+                            <p>
+                                We are committed to delivering high-quality education in Information and Communications Technology that prepares students for real-world challenges.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>State-of-the-Art Facilities</h3>
+                            <p>
+                                Our institute provides cutting-edge technology and infrastructure to ensure students have access to the best learning tools available.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Career-Focused Approach</h3>
+                            <p>
+                                We focus on building rewarding careers in IT by combining theoretical knowledge with practical, hands-on experience.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Innovation & Excellence</h3>
+                            <p>
+                                We foster a culture of innovation and excellence, encouraging students to think creatively and push the boundaries of technology.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <script src="../onopenanimation.js"></script>
+    </body>
+</html>

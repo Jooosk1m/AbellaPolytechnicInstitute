@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background: linear-gradient(to bottom right, #eef0ff, #fff8e7);
+}
+
+/* Header */
+
+header{
+    padding-inline: 5%;
+    margin-top: 20px;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100vw;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+}
+
+.logo label{
+    color: maroon;
+    font-weight: bolder;
+    font-size: 20px;
+    line-height: 20px;
+}
+
+/* Container */
+.container{
+    width: 450px;
+    background: white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.05);
+}
+
+main{
+    padding: 50px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.title{
+    text-align:center;
+    font-size:26px;
+    font-weight:600;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:20px;
+    color:#666;
+}
+
+/* Steps */
+.steps{
+    display:flex;
+    justify-content:space-around;
+    margin-bottom:25px;
+}
+
+.step{
+    text-align:center;
+    color:#aaa;
+}
+
+.step.active{
+    color:maroon;
+    font-weight:600;
+}
+
+.step span{
+    display:block;
+    font-size:12px;
+}
+
+/* Form */
+.form-section{ display:none; }
+.form-section.active{ display:block; }
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    font-size:14px;
+    color:#444;
+}
+
+input, select{
+    width:100%;
+    height:45px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    padding:10px;
+    margin-top:5px;
+}
+
+/* Buttons */
+.next-btn{
+    width: 100%;
+    padding:12px;
+    background:maroon;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.back-btn{
+    width:48%;
+    padding:12px;
+    background:#ddd;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.submit-final{
+    width:48%;
+    padding:12px;
+    background: maroon;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.btn-row{
+    display:flex;
+    justify-content: space-around;
+}
+
+.review-box{
+    border:1px solid #ddd;
+    padding:15px;
+    border-radius:10px;
+    background:#fafafa;
+    margin-bottom:20px;
+}

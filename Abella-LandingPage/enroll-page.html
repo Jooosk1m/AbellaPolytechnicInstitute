@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="enroll.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.png" width="100">
+            <label>ABELLA<br>POLYTECHNIC<br>INSITUTE</label>
+        </div>
+        <div class="back">
+            <span>Go back to home? <a href="index.html">Home</a></span>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <h2 class="title">Enrollment Form</h2>
+            <p class="subtitle">Please enter your details to continue</p>
+
+
+            <div class="steps">
+                <div class="step active">1<span>General Details</span></div>
+                <div class="step">2<span>Review & Submit</span></div>
+            </div>
+
+
+            <form id="step1" class="form-section active">
+
+                <div class="input-group">
+                    <label>Full Name*</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Training Option*</label>
+                    <select id="training">
+                        <option value="">Select</option>
+                        <option>TESDA NC II</option>
+                        <option>Computer Training</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Email*</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number*</label>
+                    <input type="text" id="phone" required>
+                </div>
+
+                <button type="button" class="next-btn" onclick="goToReview()">Next</button>
+            </form>
+
+            <div id="step2" class="form-section">
+                <h3>Review Your Information</h3>
+
+                <div class="review-box">
+                    <p><strong>Name:</strong> <span id="rev-name"></span></p>
+                    <p><strong>Training:</strong> <span id="rev-training"></span></p>
+                    <p><strong>Email:</strong> <span id="rev-email"></span></p>
+                    <p><strong>Phone:</strong> <span id="rev-phone"></span></p>
+                </div>
+
+                <div class="btn-row">
+                    <button class="back-btn" onclick="backToForm()">Back</button>
+                    <button class="submit-final">Submit</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+<script>
+    function goToReview() {
+        document.getElementById("step1").classList.remove("active");
+        document.getElementById("step2").classList.add("active");
+
+        document.getElementById("rev-name").textContent = document.getElementById("name").value;
+        document.getElementById("rev-training").textContent = document.getElementById("training").value;
+        document.getElementById("rev-email").textContent = document.getElementById("email").value;
+        document.getElementById("rev-phone").textContent = document.getElementById("phone").value;
+
+        document.querySelectorAll(".step")[0].classList.remove("active");
+        document.querySelectorAll(".step")[1].classList.add("active");
+    }
+
+    function backToForm() {
+        document.getElementById("step2").classList.remove("active");
+        document.getElementById("step1").classList.add("active");
+
+        document.querySelectorAll(".step")[1].classList.remove("active");
+        document.querySelectorAll(".step")[0].classList.add("active");
+    }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+    .school-name, .enroll-label, .main-q, .sub-q, .m-ul li, .word,.count .digit{
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .m-ul li a, .school-name h6, .main-q h1, .sub-q p{
+      transform: translateY(120%);
+    }

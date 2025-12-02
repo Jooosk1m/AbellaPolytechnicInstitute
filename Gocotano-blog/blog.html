@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>School Blog - Abella Polytechnic Institute</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <link rel="stylesheet" href="../onopenanimation.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ========================================================= */
+/*             FULL PAGE SEAMLESS LOOP BACKGROUND            */
+/* ========================================================= */
+
+.background-carousel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 100%;
+  display: flex;
+  animation: slide 21s infinite ease-in-out;
+  z-index: -2;
+}
+
+.background-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes slide {
+  0%   { transform: translateX(0); }
+  23%  { transform: translateX(0); }
+
+  33%  { transform: translateX(-33.33%); }
+  47%  { transform: translateX(-33.33%); }
+
+  57%  { transform: translateX(-66.66%); }
+  71%  { transform: translateX(-66.66%); }
+
+  81%  { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+
+
+/* ========================================================= */
+/*                     DARK GRADIENT OVERLAY                 */
+/* ========================================================= */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(to right, rgba(0, 60, 255, 0.25), rgba(255, 0, 0, 0.25)),
+    rgba(0, 0, 0, 0.45);
+  z-index: -1;
+}
+
+/* ========================================================= */
+/*                           HEADER                          */
+/* ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body{
+  background-color: black ;
+}
+
+*{
+      padding: 0;
+    margin: 0;
+}
+
+/* --- Header Layout --- */
+.m-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.m-header{
+  position: relative;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  margin: 1% 7%;
+  font-family: "Poppins", sans-serif;
+}
+
+/* --- School Name --- */
+.school-name h6 {
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: 7px;
+  padding-bottom: 5px;
+  position: relative;
+  display: inline-block;
+  color: white;
+}
+
+/* --- Navigation Links --- */
+.m-ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.m-ul li {
+  list-style: none;
+}
+
+.m-ul li a {
+  position: relative;
+  color: white;
+  font-size: 0.8vw;
+  font-weight: 500;
+  display: flex;
+  transition: 0.3s ease;
+  text-decoration: none;
+}
+
+/* --- Line a --- */
+
+.m-ul li{
+  position: relative;
+  width: 10vw;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+}
+
+.m-ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;             /* Thickness of the vertical line */
+  height: 20px;           /* Height of the line */
+  background: white;      /* Line color */
+  opacity: 0.4;           /* Optional for softer look */
+}
+
+/* Remove the line for the FIRST li (ABOUT US) */
+.m-ul li:last-child::after {
+  content: "";
+  position: absolute;
+  right: 0;   /* FIXED — must be right, not left */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 20px;
+  background: white;
+  opacity: 0.4;
+}
+
+/* --- Button Pill --- */
+
+.pill-divider{
+  width:1px;
+  height: 20px;
+  background: rgb(59, 59, 59);
+  flex-shrink: 0;
+}
+
+.pill-right {
+  width:25px;
+  height:25px;
+}
+.pill-right:hover { cursor: pointer;}
+.pill-right:active { transform: translateY(1px); }
+
+.pill-left{
+  font-size: 0.9vw;
+  font-weight: bolder;
+  color: rgb(189, 7, 7);
+}
+.pill-left:hover { cursor: pointer;}
+.pill-left:active { transform: translateY(1px); }
+
+.action-pill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(255, 255, 255); 
+  min-width: 11vw;
+  min-height: 1vh;
+  align-items: center;
+}
+
+/* --- Logo --- */
+
+.m-logo{
+  margin-right: auto;
+  position: relative;
+}
+
+.m-logo a img{
+  height: 9vh;
+}
+
+/* --- Active Link (Mission & Vision) --- */
+.m-ul li a.nav-mi-vi {
+  font-weight: 700;
+  position: relative;
+}
+
+/* --- Hover Effect --- */
+
+
+.m-ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: 0.25s ease-in-out;
+}
+
+.m-ul li a:hover::after {
+  width: 100%;
+}
+
+.icon{
+  color: black;
+}
+
+/* ========================================================= */
+/*                           HERO                            */
+/* ========================================================= */
+
+.hero {
+  text-align: center;
+  padding: 5rem 1rem 3rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.8);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.8);
+}
+
+/* ========================================================= */
+/*                        BLOG CARDS                         */
+/* ========================================================= */
+
+section.content {
+  padding: 4rem 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+}
+
+.card {
+  background-color: white;
+  color: black;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  max-height: 350px;
+  transition: 0.35s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+.card:hover {
+  transform: scale(1.05);
+  max-height: 650px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.more-text {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .more-text {
+  opacity: 1;
+}
+
+/* ========================================================= */
+/*                     STAY CONNECTED                        */
+/* ========================================================= */
+
+.newsletter-box {
+  max-width: 700px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.9);
+  padding: 2rem;
+  text-align: center;
+  color: black;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  margin-bottom: 3rem;
+}
+
+/* ========================================================= */
+/*                          FOOTER                           */
+/* ========================================================= */
+
+footer {
+  background: rgba(0,0,0,0.7);
+  padding: 3rem 1rem 1.5rem;
+  color: white;
+  margin-top: 2rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+footer p {
+  text-align: center;
+  opacity: 0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+  <div class="background-carousel">
+    <img src="image4.jpg" />
+    <img src="image5.jpg" />
+    <img src="image6.jpg" />
+  </div>
+</div>
+
+<div class="overlay"></div>
+
+<!-- HEADER -->
+      <header class="m-header">
+            <div class="m-logo">
+                <a href="../Abella-LandingPage/index.html"><img src="logo.png"></a>
+            </div>
+            <nav class="m-nav">
+                <div class="school-name">
+                    <h6>ABELLA POLYTECHNIC INSTITUTE</h6>
+                </div>
+                <ul class="m-ul">
+                    <li><a href="../Cruzat-AboutUs/about-us.html" >ABOUT US</a></li>
+                    <li><a href="../Laborte-courses/courses.html" >COURSE</a></li>
+                    <li><a href="../kael-mission&vision/mission.html" class="nav-mi-vi">MISSION & VISION</a></li>
+                    <li><a href="../Gocotano-blog/blog.html">BLOG</a></li>
+                    <li><a href="../Bico-ContactUs/Contact_Us.html">CONTACT US</a></li>
+                </ul>
+            </nav>
+            <div class="action-pill">
+                <div class="pill-left enroll-button"">
+                    <span>ENROLL NOW!</span>
+                </div>
+                <div class="pill-divider" aria-hidden="true"></div>
+                <div class="pill-right" id="account">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 21a8 8 0 10-16 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Pinnacle of Excellence</h1>
+  <p>Stay updated with the latest news and events from Abella Polytechnic Institute.</p>
+</section>
+
+<!-- BLOG CARDS -->
+<section class="content">
+  <div class="grid">
+
+    <div class="card">
+      <img src="blog1.jpg">
+      <div class="card-content">
+        <h3>Our Febuary batches</h3>
+        <p>CONGRATULATIONS!! on completing the computer training in February 2025!</p>
+        <div class="more-text">
+          <p>We thank you for studying with us here at Abella Polytechnic University!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="blog2.jpg">
+      <div class="card-content">
+        <h3>Our September Batches</h3>
+        <p>With great courage, comes great success, here at API.</p>
+        <div class="more-text">
+          <p>computer training graduate, September 2024. congratulations, from API admins!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="blog3.jpg">
+      <div class="card-content">
+        <h3>THESIS DEFENSE</h3>
+        <p>ELECTRONICS (First Defense)</p>
+        <div class="more-text">
+          <p>Our beloved API students got a chance to showcase their raw knowledge and talent!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="blog4.jpg">
+      <div class="card-content">
+        <h3>API goes to a local school!</h3>
+        <p>API Staffs and Students Visited Pawican National High School</p>
+        <div class="more-text">
+          <p>Here at API, we believe that true success comes from instilling knowledge to ourselves and others.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="blog5.jpg">
+      <div class="card-content">
+        <h3>The Future of Technology</h3>
+        <p>Electronics and Integrated Programming Making projects!</p>
+        <div class="more-text">
+          <p>Our API admins decided to visit a local school to teach Technology and integrated 
+            programming to students who are willing to learn!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="blog6.jpg">
+      <div class="card-content">
+        <h3>Annual Visits!</h3>
+        <p>CHED staff visited Abella Polytechnic Institute!</p>
+        <div class="more-text">
+          <p>Our beloved school got a visit from a CHED staff to ensure that
+            we always follow the rules and have a pleasant environment here at API
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STAY CONNECTED -->
+<section>
+  <div class="newsletter-box">
+    <h2>Stay Connected</h2>
+    <p>Subscribe to our newsletter for updates.</p>
+    <p>Email: <a href="mailto:abella.institute2019@gmail.com">abella.institute2019@gmail.com</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div>
+      <h3>The School for All</h3>
+      <p>Building excellence since 2019.</p>
+    </div>
+
+    <div></div>
+
+    <div>
+      <h3>Contact</h3>
+      <p>Magsaysay St., Poblacion, Cataingan</p>
+      <p>Phone: 0949 363 4993</p>
+      <p>Email: abella.institute2019@gmail.com</p>
+    </div>
+  </div>
+
+  <p>&copy; Abella Polytechnic Institute</p>
+</footer>
+<script src="../onopenanimation.js"></script>
+</body>
+</html>

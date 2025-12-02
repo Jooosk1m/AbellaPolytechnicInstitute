@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Courses - Abella Polytechnic Institute</title>
+  <meta name="description" content="Explore our comprehensive curriculum including core academics, AP courses, and extracurricular programs.">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <link rel="stylesheet" href="../onopenanimation.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+
+    :root {
+      --primary: hsla(0, 62%, 27%, 1.00);
+      --primary-foreground: hsl(0, 0%, 100%);
+      --secondary: hsl(215, 80%, 50%);
+      --secondary-foreground: hsl(0, 0%, 100%);
+      --accent: hsl(45, 90%, 55%);
+      --accent-foreground: hsl(0, 0%, 15%);
+      --background: hsl(0, 0%, 100%);
+      --foreground: hsl(0, 0%, 15%);
+      --muted: hsl(0, 5%, 96%);
+      --muted-foreground: hsl(0, 0%, 40%);
+      --border: hsl(0, 5%, 88%);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+
+
+    /* ========================================================= */
+    /*                           HEADER                          */
+    /* ========================================================= */
+  /* --- Header Layout --- */
+.m-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.m-header{
+  position: relative;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  margin: 1% 7%;
+  font-family: "Poppins", sans-serif;
+}
+
+/* --- School Name --- */
+.school-name h6 {
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: 7px;
+  padding-bottom: 5px;
+  position: relative;
+  display: inline-block;
+  color: white;
+}
+
+/* --- Navigation Links --- */
+.m-ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.m-ul li {
+  list-style: none;
+}
+
+.m-ul li a {
+  position: relative;
+  color: white;
+  font-size: 0.8vw;
+  font-weight: 500;
+  display: flex;
+  transition: 0.3s ease;
+  text-decoration: none;
+}
+
+/* --- Line a --- */
+
+.m-ul li{
+  position: relative;
+  width: 10vw;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+}
+
+.m-ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;             /* Thickness of the vertical line */
+  height: 20px;           /* Height of the line */
+  background: white;      /* Line color */
+  opacity: 0.4;           /* Optional for softer look */
+}
+
+/* Remove the line for the FIRST li (ABOUT US) */
+.m-ul li:last-child::after {
+  content: "";
+  position: absolute;
+  right: 0;   /* FIXED — must be right, not left */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 20px;
+  background: white;
+  opacity: 0.4;
+}
+
+/* --- Button Pill --- */
+
+.pill-divider{
+  width:1px;
+  height: 20px;
+  background: rgb(59, 59, 59);
+  flex-shrink: 0;
+}
+
+.pill-right {
+  width:25px;
+  height:25px;
+}
+.pill-right:hover { cursor: pointer;}
+.pill-right:active { transform: translateY(1px); }
+
+.pill-left{
+  font-size: 0.9vw;
+  font-weight: bolder;
+  color: rgb(189, 7, 7);
+}
+.pill-left:hover { cursor: pointer;}
+.pill-left:active { transform: translateY(1px); }
+
+.action-pill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(255, 255, 255); 
+  min-width: 11vw;
+  min-height: 1vh;
+  align-items: center;
+}
+
+/* --- Logo --- */
+
+.m-logo{
+  margin-right: auto;
+  position: relative;
+}
+
+.m-logo a img{
+  height: 9vh;
+}
+
+/* --- Active Link (Mission & Vision) --- */
+.m-ul li a.nav-mi-vi {
+  font-weight: 700;
+  position: relative;
+}
+
+/* --- Hover Effect --- */
+
+
+.m-ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: 0.25s ease-in-out;
+}
+
+.m-ul li a:hover::after {
+  width: 100%;
+}
+
+.icon{
+  color: black;
+}
+
+
+    .hero-wrapper {
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('background.jpg') center top/cover fixed;
+      color: var(--primary-foreground);
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+    }
+
+    .hero {
+      padding: 5rem 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--muted);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .card {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .grid-2 .card {
+      cursor: pointer;
+    }
+
+    .grid-2 .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      border-color: var(--secondary);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--secondary);
+      margin-top: 1.5rem;
+    }
+
+    .card h3:first-of-type {
+      margin-top: 0;
+    }
+
+    .card p {
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      padding: 0.75rem 0;
+      color: var(--muted-foreground);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .card li::before {
+      content: "✓";
+      color: var(--secondary);
+      font-weight: bold;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .card li:last-child {
+      border-bottom: none;
+    }
+
+    .card ul[style*="list-style: disc"] li::before {
+      content: "•";
+      color: var(--secondary);
+    }
+
+    .show-more-btn {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 0.25rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .show-more-btn:hover {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .hidden-items {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .hidden-items.visible {
+      max-height: 1000px;
+    }
+
+    /* Background shapes with parallax effect */
+    .courses-background {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .background-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shape {
+      position: absolute;
+      opacity: 0.48;
+      transition: transform 0.1s linear;
+    }
+
+    .shape-1 {
+      width: 150px;
+      height: 150px;
+      background: var(--primary);
+      border-radius: 50%;
+      top: 10%;
+      left: 5%;
+    }
+
+    .shape-2 {
+      width: 100px;
+      height: 100px;
+      background: var(--secondary);
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      top: 60%;
+      left: 80%;
+    }
+
+    .shape-3 {
+      width: 120px;
+      height: 120px;
+      background: var(--accent);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      top: 20%;
+      left: 85%;
+    }
+
+    .shape-4 {
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      border-radius: 20px;
+      transform: rotate(45deg);
+      top: 70%;
+      left: 10%;
+    }
+
+    .shape-5 {
+      width: 200px;
+      height: 200px;
+      background: var(--secondary);
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      top: 40%;
+      left: 70%;
+      opacity: 0.06;
+    }
+
+    .shape-6 {
+      width: 90px;
+      height: 90px;
+      background: var(--accent);
+      clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%);
+      top: 15%;
+      left: 15%;
+    }
+
+    /* Floating Enroll Button */
+    .enroll-floating-wrapper {
+      position: fixed;
+      right: -180px;
+      bottom: 2rem;
+      display: flex;
+      align-items: center;
+      z-index: 999;
+      transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .enroll-floating-wrapper.expanded {
+      right: 20px;
+    }
+
+    .enroll-toggle-arrow {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 1.4rem 0.6rem;
+      border-radius: 10px 0 0 10px;
+      cursor: pointer;
+      box-shadow: -5px 5px 20px rgba(139, 39, 39, 0.4);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .enroll-toggle-arrow:hover {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      transform: translateX(-5px);
+    }
+
+    .enroll-toggle-arrow .arrow {
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+
+    .enroll-floating-wrapper.expanded .enroll-toggle-arrow .arrow {
+      transform: rotate(180deg);
+    }
+
+    .enroll-main-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: -5px 5px 20px rgba(139, 39, 39, 0.4);
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .enroll-main-btn:hover {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      transform: scale(1.05);
+      box-shadow: -8px 8px 30px rgba(139, 39, 39, 0.6);
+    }
+
+    .enroll-icon {
+      font-size: 1.5rem;
+      animation: bounce 2s infinite;
+      min-width: 1.5rem;
+    }
+
+    .enroll-text {
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(200px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .enroll-floating-wrapper {
+        right: -160px;
+        bottom: 1rem;
+      }
+
+      .enroll-floating-wrapper.expanded {
+        right: 0;
+      }
+
+      .enroll-main-btn {
+        padding: 0.875rem 1.25rem;
+        font-size: 1rem;
+      }
+
+      .enroll-toggle-arrow {
+        padding: 1rem 0.5rem;
+      }
+
+      .enroll-icon {
+        font-size: 1.25rem;
+      }
+
+      .enroll-text {
+        font-size: 0.9rem;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .badge-gold {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    footer {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      padding: 3rem 0 1rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .footer-section p,
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .stat-card {
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .stat-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      filter: grayscale(100%);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover .stat-icon {
+      filter: grayscale(0%);
+    }
+
+    .stat-card:hover .stat-icon:contains('✓') {
+      color: #22c55e;
+      filter: grayscale(0%) drop-shadow(0 0 8px rgba(34, 197, 94, 0.5));
+    }
+
+    .stat-card:hover .stat-icon:contains('★') {
+      color: #FFD700;
+      filter: grayscale(0%) drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+    }
+
+    /* Target specific stat cards by position */
+    .stat-card:first-child:hover .stat-icon {
+      color: #22c55e;
+      filter: grayscale(0%) drop-shadow(0 0 8px rgba(34, 197, 94, 0.5));
+    }
+
+    .stat-card:nth-child(2):hover .stat-icon {
+      color: #FFD700;
+      filter: grayscale(0%) drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+    }
+
+    .course-section {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .course-section:hover {
+      transform: scale(1.02);
+    }
+
+    .course-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .course-content.expanded {
+      max-height: 3000px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero h1 {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .hero p {
+      animation: fadeInUp 0.8s ease-out 0.2s forwards;
+      opacity: 0;
+    }
+
+    .card {
+      animation: fadeIn 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-wrapper">
+        <header class="m-header">
+            <div class="m-logo">
+                <a href="../Abella-LandingPage/index.html"><img src="logo.png"></a>
+            </div>
+            <nav class="m-nav">
+                <div class="school-name">
+                    <h6>ABELLA POLYTECHNIC INSTITUTE</h6>
+                </div>
+                <ul class="m-ul">
+                    <li><a href="../Cruzat-AboutUs/about-us.html" >ABOUT US</a></li>
+                    <li><a href="../Laborte-courses/courses.html" >COURSE</a></li>
+                    <li><a href="../kael-mission&vision/mission.html" class="nav-mi-vi">MISSION & VISION</a></li>
+                    <li><a href="../Gocotano-blog/blog.html">BLOG</a></li>
+                    <li><a href="../Bico-ContactUs/Contact_Us.html">CONTACT US</a></li>
+                </ul>
+            </nav>
+            <div class="action-pill">
+                <div class="pill-left enroll-button"">
+                    <span>ENROLL NOW!</span>
+                </div>
+                <div class="pill-divider" aria-hidden="true"></div>
+                <div class="pill-right" id="account">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 12a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 21a8 8 0 10-16 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+    <!-- Sticky Enroll Button -->
+    <div class="enroll-floating-wrapper" id="enrollWrapper">
+      <button class="enroll-toggle-arrow" onclick="toggleEnrollBtn(event)">
+        <span class="arrow">◀</span>
+      </button>
+      <a href="../Abella-LandingPage/enroll-page.html" class="enroll-main-btn">
+        <span class="enroll-icon">🎓</span>
+        <span class="enroll-text">Enroll Now</span>
+      </a>
+    </div>
+
+    <section class="hero">
+      <div class="container">
+        <h1>OUR COURSES</h1>
+        <p>High-quality programs designed to help you gain real skills and earn recognized credentials</p>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section>
+      <div class="courses-background">
+        <div class="background-shapes" id="backgroundShapes">
+          <div class="shape shape-1"></div>
+          <div class="shape shape-2"></div>
+          <div class="shape shape-3"></div>
+          <div class="shape shape-4"></div>
+          <div class="shape shape-5"></div>
+          <div class="shape shape-6"></div>
+        </div>
+        
+        <div class="container">
+          <p style="font-size: 1.125rem; margin-bottom: 3rem; color: var(--muted-foreground); text-align: center; max-width: 900px; margin-left: auto; margin-right: auto;">
+            We offer two high-quality programs designed to help you gain real skills and earn recognized credentials. Whether you're a beginner or preparing for TESDA assessment, we provide hands-on, practical training you can apply immediately.
+          </p>
+
+          <div class="grid grid-2">
+            <!-- Computer Training 1 Week -->
+            <div class="card">
+              <span class="badge badge-gold">1 Week Program</span>
+              <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Computer Training</h2>
+              
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Course Overview</h3>
+              <p style="color: var(--muted-foreground); margin-bottom: 1.5rem;">
+                Our 1-week Computer Training course is designed for beginners and those who want to improve their digital skills. This program teaches essential computer knowledge used in school, work, and everyday tasks.
+              </p>
+
+              <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">What You Will Learn</h3>
+              <ul>
+                <li>Basic computer operation</li>
+                <li>Using Microsoft Word, Excel, and PowerPoint</li>
+                <li>Typing and document formatting</li>
+                <li>Email and internet use</li>
+                <li>File management and saving techniques</li>
+              </ul>
+              <div class="hidden-items" id="computer-more">
+                <ul>
+                  <li>Basic computer troubleshooting</li>
+                  <li>Introduction to online applications and digital tools</li>
+                </ul>
+              </div>
+              <button class="show-more-btn" onclick="toggleShowMore('computer-more', this)">Show More</button>
+
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Who Should Enroll</h3>
+              <ul style="list-style: disc; padding-left: 1.5rem; color: var(--muted-foreground);">
+                <li>Students</li>
+                <li>Job seekers</li>
+                <li>Adults with little or no computer experience</li>
+                <li>Anyone wanting to improve their digital skills</li>
+              </ul>
+
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Training Method</h3>
+              <ul style="list-style: disc; padding-left: 1.5rem; color: var(--muted-foreground);">
+                <li>Face-to-face lessons</li>
+                <li>Hands-on computer activities</li>
+                <li>Easy-to-follow demonstrations</li>
+                <li>Short assessments for practice</li>
+              </ul>
+
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Duration</h3>
+              <p style="color: var(--muted-foreground);">1 week (Flexible schedule available)</p>
+
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Requirements</h3>
+              <ul style="list-style: disc; padding-left: 1.5rem; color: var(--muted-foreground);">
+                <li>Valid ID</li>
+                <li>1×1 or 2×2 ID picture</li>
+                <li>Registration form</li>
+              </ul>
+            </div>
+
+            <!-- TESDA CSS NC II -->
+            <div class="card">
+              <span class="badge badge-gold">3 Months Program • TESDA Certified</span>
+              <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Computer System Servicing (CSS) NC II</h2>
+              
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Course Overview</h3>
+              <p style="color: var(--muted-foreground); margin-bottom: 1.5rem;">
+                The CSS NC II program prepares you for the official TESDA assessment and equips you with the technical skills needed in computer servicing, repair, and networking. This course is designed based on the TESDA Training Regulation and includes intensive hands-on practice.
+              </p>
+
+              <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">What You Will Learn</h3>
+              <ul>
+                <li>Installing and configuring computer systems</li>
+                <li>Setting up and maintaining computer networks</li>
+                <li>Repairing and maintaining computer hardware</li>
+                <li>Installing and configuring software applications</li>
+                <li>Performing diagnostics and troubleshooting</li>
+              </ul>
+              <div class="hidden-items" id="css-more">
+                <ul>
+                  <li>Setting up shared resources (printers, drives, etc.)</li>
+                  <li>Proper safety procedures and tools handling</li>
+                  <li>Preparing for TESDA assessment through simulations</li>
+                </ul>
+              </div>
+              <button class="show-more-btn" onclick="toggleShowMore('css-more', this)">Show More</button>
+
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Who Should Enroll</h3>
+              <ul style="list-style: disc; padding-left: 1.5rem; color: var(--muted-foreground);">
+                <li>Those preparing for TESDA CSS NC II assessment</li>
+                <li>Technicians and technical-vocational learners</li>
+                <li>Job seekers wanting a TESDA certificate</li>
+                <li>Individuals aiming for promotion or higher-ranking positions</li>
+              </ul>
+
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Training Method</h3>
+              <ul style="list-style: disc; padding-left: 1.5rem; color: var(--muted-foreground);">
+                <li>Face-to-face training with hands-on activities</li>
+                <li>Practical exercises and simulations</li>
+                <li>Skills demonstration</li>
+                <li>Assessment guidance and coaching</li>
+              </ul>
+
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Duration</h3>
+              <p style="color: var(--muted-foreground);">3 months (Regular or weekend schedules available)</p>
+
+              <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 0.75rem;">Requirements</h3>
+              <ul style="list-style: disc; padding-left: 1.5rem; color: var(--muted-foreground);">
+                <li>Valid ID</li>
+                <li>1×1 or 2×2 ID picture</li>
+                <li>Registration form</li>
+                <li>Training fee</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="container">
+        <h2 style="text-align: center;">Why Choose Us</h2>
+        <div class="grid grid-3">
+          <div class="card stat-card" style="text-align: center;">
+            <div class="stat-icon">✓</div>
+            <h3 style="font-size: 1.25rem;">99% Passing Rate</h3>
+            <p style="color: var(--muted-foreground);">Outstanding assessment passing rate</p>
+          </div>
+          <div class="card stat-card" style="text-align: center;">
+            <div class="stat-icon">★</div>
+            <h3 style="font-size: 1.25rem;">Trusted Training Center</h3>
+            <p style="color: var(--muted-foreground);">Located in Poblacion, Cataingan, Masbate</p>
+          </div>
+          <div class="card stat-card" style="text-align: center;">
+            <div class="stat-icon">👨‍🏫</div>
+            <h3 style="font-size: 1.25rem;">Experienced Instructor</h3>
+            <p style="color: var(--muted-foreground);">TESDA-aligned professional training</p>
+          </div>
+          <div class="card stat-card" style="text-align: center;">
+            <div class="stat-icon">💻</div>
+            <h3 style="font-size: 1.25rem;">Hands-on Learning</h3>
+            <p style="color: var(--muted-foreground);">Practical, real-world training environment</p>
+          </div>
+          <div class="card stat-card" style="text-align: center;">
+            <div class="stat-icon">💰</div>
+            <h3 style="font-size: 1.25rem;">Affordable Programs</h3>
+            <p style="color: var(--muted-foreground);">Accessible training for everyone</p>
+          </div>
+          <div class="card stat-card" style="text-align: center;">
+            <div class="stat-icon">🎯</div>
+            <h3 style="font-size: 1.25rem;">Career-Focused</h3>
+            <p style="color: var(--muted-foreground);">Skills that lead to real opportunities</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Abella Polytechnic Institute</h3>
+          <p>Building a legacy of academic excellence and character development since 1985.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="about.html">About Us</a>
+          <a href="courses.html">Our Courses</a>
+          <a href="mission.html">Mission & Vision</a>
+          <a href="blog.html">Blog</a>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>123 Education Lane</p>
+          <p>Academic City, ST 12345</p>
+          <p>Phone: (555) 123-4567</p>
+          <p>Email: info@Abella Polytechnic Institute.edu</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Abella Polytechnic Institute. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../onopenanimation.js"></script>
+  <script>
+    // Smooth scroll animation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animate cards on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      // Observe all stat cards
+      document.querySelectorAll('.stat-card').forEach(card => {
+        observer.observe(card);
+      });
+
+      // Add staggered animation delay to cards
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+    });
+
+    // Toggle show more functionality
+    function toggleShowMore(id, button) {
+      const element = document.getElementById(id);
+      if (element.classList.contains('visible')) {
+        element.classList.remove('visible');
+        button.textContent = 'Show More';
+      } else {
+        element.classList.add('visible');
+        button.textContent = 'Show Less';
+      }
+    }
+
+    // Toggle enroll button
+    function toggleEnrollBtn(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const wrapper = document.getElementById('enrollWrapper');
+      wrapper.classList.toggle('expanded');
+    }
+
+    // Auto-expand on page load after animation
+    setTimeout(() => {
+      document.getElementById('enrollWrapper').classList.add('expanded');
+    }, 1000);
+
+    // Auto-collapse after 3 seconds if user doesn't interact
+    setTimeout(() => {
+      const wrapper = document.getElementById('enrollWrapper');
+      if (wrapper.classList.contains('expanded')) {
+        wrapper.classList.remove('expanded');
+      }
+    }, 4000);
+
+    // Parallax effect for background shapes
+    window.addEventListener('scroll', function() {
+
+      const shapes = document.getElementById('backgroundShapes');
+      const scrolled = window.pageYOffset;
+      const rate = scrolled * -0.5;
+      
+      if (shapes) {
+        shapes.style.transform = `translateY(${rate}px)`;
+      }
+      
+      // Individual shape movement for more dynamic effect
+      const shapesList = document.querySelectorAll('.shape');
+      shapesList.forEach((shape, index) => {
+        const speed = 0.1 + (index * 0.05);
+        const yPos = -(scrolled * speed);
+        shape.style.transform = `translateY(${yPos}px)`;
+      });
+    });
+  </script>
+</body>
+</html>

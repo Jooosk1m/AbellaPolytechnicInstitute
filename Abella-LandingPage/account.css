@@ -1,0 +1,230 @@
+/* --- Fonts --- */
+
+/* Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* --- Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* --- Blocks --- */
+
+body{
+    display: flex;
+}
+
+.block1{
+    background-color: maroon;
+    width: 45%;
+    height: 100vh;
+    border-radius: 0 0 200px 0;
+}
+
+.block2{
+    width: 55%;
+    margin: 2%;
+}
+
+.block2 nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.colored{
+    background-color: maroon;
+    width: 35%;
+    padding-right: 40px;
+    color: white;
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: absolute;
+    right: 0;
+}
+
+.colored a{
+    font-weight: bolder;
+    color: lightblue;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    line-height: 22px;
+    font-size: 20px;
+}
+
+.logo img{
+    width: 100px;
+}
+
+.logo h4{
+    color: maroon;
+}
+
+.block2-main{
+    display: flex;
+    align-items: center;
+    height: 65vh;
+}
+
+.block2-main::after{
+    content: "";
+    position: absolute;
+    background-color: maroon;
+    width: 35%;
+    height: 10px;
+    bottom: 220px;
+}
+
+.block2-main h1{
+    line-height: 120px;
+    font-size: 120px;
+    color: maroon;
+}
+
+/* --- Block1 --- */
+
+.block1 h2{
+    color: white;
+    line-height: 25px;
+    padding: 50px 0 0 50px;
+}
+
+.block1 h2::after{
+    content: "";
+    position: absolute;
+    background-color: white;
+    width: 37%;
+    height: 3px;
+    bottom: 620px;
+    left: 48px;
+}
+
+.button{
+    margin-top: 50px;
+}
+
+.button span{
+    color: white;
+    font-size: 10px;
+    padding-top: 5px;
+}
+
+.button span a{
+    color: lightblue;
+    font-weight: bolder;
+}
+
+.button div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.button button{
+    background-color: maroon;
+    border: 1px solid white;
+    color: white;
+    width: 14vw;
+    height: 5vh;
+    cursor: pointer;
+    justify-content: center;
+}
+
+form {
+  padding: 50px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-right: 20px;
+  width: 50%;
+}
+
+.input-group-full {
+  display: flex;
+  flex-direction: column;
+  width: 96%;
+  margin-top: 20px;
+}
+
+label {
+  color: white;
+  margin-bottom: 5px;
+}
+
+input {
+  height: 40px;
+  background-color: #E1E1E1;
+  border: none;
+  padding: 0 10px;
+}
+
+.name, .password {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+/* LOGIN SECTION */
+#login-section {
+    margin-top: 20px;
+}
+
+/* Make login inputs full width */
+#login-section .input-group-full {
+    width: 96%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+#login-section label {
+    color: white;
+    margin-bottom: 5px;
+}
+
+#login-section input {
+    height: 40px;
+    background-color: #E1E1E1;
+    border: none;
+    padding: 0 10px;
+    border-radius: 3px;
+}
+
+/* Login button styling */
+#login-section .button button {
+    background-color: maroon;
+    border: 1px solid white;
+    color: white;
+    width: 14vw;
+    height: 5vh;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+#login-section .button span {
+    color: white;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+#login-section .button span a {
+    color: lightblue;
+    font-weight: bold;
+}
+
+/* Smooth form transition */
+#signup-section,
+#login-section {
+    transition: all 0.3s ease-in-out;
+}
